@@ -1,0 +1,27 @@
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-sm, 14px);
+  font-weight: 500;
+  color: var(--text, #ffffff);
+  cursor: pointer;
+  user-select: none;
+}
+
+.label__required {
+  color: var(--color-danger, #dc2626);
+  font-weight: 700;
+}
+
+.label__hint {
+  font-size: var(--text-xs, 12px);
+  font-weight: 400;
+  color: var(--color-muted, #6b7280);
+}
+
+.label:has(+ .input:disabled),
+.label:has(+ .textarea:disabled) {
+  color: #9ca3af;
+  cursor: not-allowed;
+}

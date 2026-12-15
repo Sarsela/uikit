@@ -1,0 +1,99 @@
+.multiselect {
+  position: relative;
+  display: inline-block;
+  min-width: 220px;
+}
+
+.multiselect__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  font-size: var(--text-sm, 14px);
+  font-family: inherit;
+  color: var(--text, #111);
+  background: var(--surface, #fff);
+  border: 1px solid var(--surface-border, #d1d5db);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.multiselect__trigger:hover { border-color: #9ca3af; }
+
+.multiselect__placeholder { color: #9ca3af; }
+
+.multiselect__arrow {
+  font-size: 10px;
+  transition: transform 0.2s;
+}
+.multiselect__arrow--open { transform: rotate(180deg); }
+
+.multiselect__menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--surface, #fff);
+  border: 1px solid var(--surface-border, #e5e7eb);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.multiselect__option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  font-size: var(--text-sm, 14px);
+  color: var(--text, #111);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s;
+  user-select: none;
+}
+
+.multiselect__option:hover {
+  background: rgba(128, 128, 128, 0.15);
+}
+
+.multiselect__checkbox {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  font-size: 11px;
+  color: #fff;
+  background: transparent;
+  border: 1px solid #9ca3af;
+  border-radius: 4px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.multiselect__checkbox--checked {
+  background: var(--color-primary, #166866);
+  border-color: var(--color-primary, #166866);
+}
+
+.multiselect--disabled .multiselect__trigger {
+  background: #f3f4f6;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+@media (prefers-color-scheme: dark) {
+  .multiselect__menu {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+}
